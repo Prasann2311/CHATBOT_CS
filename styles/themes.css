@@ -1,0 +1,43 @@
+/* Theme Styles */
+body.light-theme {
+  --bg-gradient: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+  --card-bg: #fff;
+  --text-color: #333;
+  --border-color: #ddd;
+}
+
+body.dark-theme {
+  --bg-gradient: linear-gradient(135deg, #2c3e50 0%, #1a2530 100%);
+  --card-bg: #2c3e50;
+  --text-color: #ecf0f1;
+  --border-color: #4a6278;
+  --primary: #4a93e6;
+  --secondary: #4a93e6;
+}
+
+body.dark-theme .question {
+  background: #34495e;
+}
+
+body.dark-theme .options label {
+  background: #2c3e50;
+  border-color: #4a6278;
+  color: #ecf0f1;
+}
+
+body.dark-theme .test-query {
+  background: #34495e;
+  border-color: #4a6278;
+  color: #ecf0f1;
+}
+
+body.dark-theme input[type="text"] {
+  background: #2c3e50;
+  border-color: #4a6278;
+  color: #ecf0f1;
+}
+
+body.dark-theme input[type="text"]:focus {
+  border-color: var(--secondary);
+  box-shadow: 0 0 0 3px rgba(74, 147, 230, 0.2);
+}

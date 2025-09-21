@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cybersecurity Learning Platform</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="styles/main.css">
+  <link rel="stylesheet" href="styles/themes.css">
+  <link rel="stylesheet" href="styles/animations.css">
+  <link rel="stylesheet" href="styles/chatbot.css">
+</head>
+<body class="light-theme">
+  <header>
+    <h1><i class="fas fa-shield-alt"></i> Cybersecurity Learning Platform</h1>
+    <button id="theme-toggle" class="theme-btn" title="Change theme">
+      <i class="fas fa-moon"></i>
+    </button>
+  </header>
+  
+  <div class="tab-container">
+    <div class="tab active" data-tab="quiz"><i class="fas fa-question-circle"></i> Quiz</div>
+    <div class="tab" data-tab="testing"><i class="fas fa-code"></i> Matcher Testing</div>
+  </div>
+  
+  <div id="quiz-content" class="content active">
+    <div class="quiz-container">
+      <h2><i class="fas fa-brain"></i> Test Your Cybersecurity Knowledge</h2>
+      <div id="quiz-questions"></div>
+      <div class="quiz-actions">
+        <button id="submit-btn"><i class="fas fa-paper-plane"></i> Submit Answers</button>
+        <button id="reset-btn" class="secondary-btn"><i class="fas fa-redo"></i> Try Again</button>
+      </div>
+      <div id="score"></div>
+    </div>
+  </div>
+  
+  <div id="testing-content" class="content">
+    <div class="test-container">
+      <h2><i class="fas fa-vial"></i> Chatbot Matcher Testing</h2>
+      
+      <div class="stats">
+        <div class="stat">
+          <div id="totalQueries">0</div>
+          <div>Total Queries</div>
+        </div>
+        <div class="stat">
+          <div id="matchedQueries">0</div>
+          <div>Matched</div>
+        </div>
+        <div class="stat">
+          <div id="fallbackQueries">0</div>
+          <div>Fallback</div>
+        </div>
+      </div>
+
+      <div class="test-area">
+        <h3><i class="fas fa-question"></i> Ask me about cybersecurity:</h3>
+        <input type="text" id="userInput" placeholder="e.g., What is a firewall?">
+        <button class="test-btn" onclick="testQuery()"><i class="fas fa-paper-plane"></i> Ask</button>
+        <button class="test-btn secondary-btn" onclick="clearResults()"><i class="fas fa-broom"></i> Clear</button>
+      </div>
+
+      <div id="responseArea"></div>
+
+      <div class="test-queries">
+        <h3><i class="fas fa-bolt"></i> Quick Test Queries (click to try):</h3>
+        <div class="test-query" onclick="setQuery('What is cybersecurity?')">What is cybersecurity?</div>
+        <div class="test-query" onclick="setQuery('tell me about firewalls')">tell me about firewalls</div>
+        <div class="test-query" onclick="setQuery('ddos attack')">ddos attack</div>
+        <div class="test-query" onclick="setQuery('malware types')">malware types</div>
+        <div class="test-query" onclick="setQuery('how does encryption work')">how does encryption work</div>
+        <div class="test-query" onclick="setQuery('phishing attacks')">phishing attacks</div>
+        <div class="test-query" onclick="setQuery('two factor auth')">two factor auth</div>
+        <div class="test-query" onclick="setQuery('what is blockchain?')">what is blockchain? (should fallback)</div>
+      </div>
+
+      <div class="test-area">
+        <button class="test-btn" onclick="runAllTests()"><i class="fas fa-play-circle"></i> Run All Tests</button>
+        <button class="test-btn secondary-btn" onclick="showTopics()"><i class="fas fa-list"></i> Show Available Topics</button>
+        <button class="test-btn" onclick="exportResults()"><i class="fas fa-download"></i> Export Results</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Chatbot Elements -->
+  <div id="chatbot-bubble" title="Chat with us!">
+    <i class="fas fa-comments"></i>
+  </div>
+  <div id="chatbot-window">
+    <header>Cybersecurity Assistant <i class="fas fa-robot"></i></header>
+    <div class="chat-content" id="chat-content">
+      <p>Hi! I'm your cybersecurity assistant. How can I help you today?</p>
+    </div>
+    <footer>
+      <input type="text" id="chat-input" placeholder="Ask about cybersecurity..." />
+      <button id="send-btn">Send</button>
+    </footer>
+  </div>
+
+  <script src="scripts/theme.js"></script>
+  <script src="scripts/matcher.js"></script>
+  <script src="quiz-data.js"></script>
+  <script src="scripts/quiz.js"></script>
+  <script src="scripts/main.js"></script>
+  <script src="scripts/chatbot.js"></script>
+</body>
+</html>
